@@ -127,7 +127,7 @@ If you don't want to enable Neo4j and RabbitMQ (e.g., on a test server), append 
     omero.biobank.graph.engine=pygraph
     omero.biobank.messages_queue.enabled=False
 
-## How to build the server and the DB schema
+## Build the server and the DB schema
 
 Build the server:
 
@@ -151,6 +151,11 @@ configure the data directory
 
     ${OMERO_HOME}/dist/bin/omero config set omero.data.dir ${OMERO_DATA_DIR}
 
-Start the server:
+
+## Start the server
+
+Start the OMERO server with the following command:
 
     ${OMERO_HOME}/dist/bin/omero admin start
+
+### Start the graph updater daemon
