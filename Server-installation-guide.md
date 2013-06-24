@@ -159,3 +159,6 @@ Start the OMERO server with the following command:
     ${OMERO_HOME}/dist/bin/omero admin start
 
 ### Start the graph updater daemon
+
+If you enabled Graph DB usage, you will also have to start the daemon that will listen to RabbitMQ and update the Neo4j database.
+The daemon can be started using the `./daemons/graph_manager.py` script, **NOTE WELL** that to run the daemon you'll need to install the OMERO.biobank API.
