@@ -1,0 +1,156 @@
+# OMERO server installation guide
+
+
+## Software dependencies
+
+ * [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) >= 1.5
+ * [Ice](http://www.zeroc.com/) 3.3 or 3.4 (version 3.4 is highly recommended)
+  * make sure to install both Java and Python libraries when installing Ice
+ * [Numpy](http://www.numpy.org)
+ * [PyTables](https://pypi.python.org/pypi/tables) to enable [OMERO.tables](http://www.openmicroscopy.org/site/support/omero4/developers/Tables.html)
+
+## Get the source code
+
+    git clone --recursive git://github.com/openmicroscopy/openmicroscopy.git
+
+switch to the master branch:
+
+    cd ${OMERO_HOME}
+    git checkout -b master origin/master
+
+The master branch will usually correspond to the latest stable OMERO release. If you need a specific release you can switch to it by using the following command:
+
+    git reset --hard ${VERSION}
+
+To check all available versions:
+
+    git tag -l
+
+Finally, you have to update the submodules
+
+    git submodule update
+
+## Setting up the database
+
+Refer to the [official documentation](http://www.openmicroscopy.org/site/support/omero4/sysadmins/unix/server-installation.html#creating-a-database-as-root)
+
+## Deploying the custom Biobank models
+
+Check out the OMERO.biobank source code:
+
+    git clone https://version.crs4.it/git/biobank
+
+and copy the custom model files to OMERO's model repository
+
+    cp ${BIOBANK_REPO}/models/*.ome.xml ${OMERO_HOME}/components/model/resources/mappings/
+
+
+## Configuring the server
+
+### Database connection
+
+Edit the `${OMERO_HOME}/etc/omero.properties` file:
+
+    omero.db.host=${POSTGRESQL_HOST}
+    omero.db.name=${OMERO_DB_NAME}
+    omero.db.user=${OMERO_DB_USER}
+    omero.db.pass=${OMERO_DB_PASSWD}
+
+### OMERO data directory
+
+You can set the OMERO data directory in `${OMERO_HOME}/etc/omero.properties`, **but this works only as a reminder**. We will soon show how to configure it through the admin shell.
+
+h3. Increasing the amount of memory allocated to the Blitz process
+
+In order to handle large datasets, you may need to increase the memory assigned to the Blitz process. Open `${OMERO_HOME}/etc/grid/templates.xml` with a text editor, look for the `<server-template id="BlitzTemplate">` tag and edit the following lines:
+
+    <server-template id="BlitzTemplate">
+    ...
+        <target name="Blitz-hprof">
+        ...
+        </target>
+        <option>-Xmx${MAX_BLITZ_MEM_IN_MB}M</option>
+        <option>-XX:MaxPermSize=${MAX_PERM_SIZE_IN_MB}m</option>
+    ...
+
+The `MaxPermSize` parameter is required by Hibernate and represents an extra amount of memory that will be assigned to the Blitz server.
+
+### Increasing the maximum size of Ice messages
+
+To handle large results from a single query, you need to increase Ice's maximum message size.
+
+In `${OMERO_HOME}/components/blitz/resources/omero/Constants.ice`, set:
+
+    const int MESSAGESIZEMAX = ${MAX_MESSAGE_SIZE_IN_MB};
+
+In `${OMERO_HOME}/etc/ice.config`:
+
+    Ice.MessageSizeMax=${MAX_MESSAGE_SIZE_IN_MB}
+
+In `${OMERO_HOME}/etc/grid/templates.xml`:
+
+    <properties id="Basics">
+      <property name="Ice.MessageSizeMax" value="${MAX_MESSAGE_SIZE_IN_MB}"/>
+      ...
+    </properties>
+
+### GraphDB and Message engines
+
+OMERO.biobank can use a GraphDB to take advantage of a more reliable and faster lookup engine for the retrieval of the "chain of custody" of the various objects stored in the system. The libraries also need a message engine to synchronize data between the OMERO database and the GraphDB.
+
+We use [Neo4j](http://www.neo4j.org) as GraphDB and [RabbitMQ](http://www.rabbitmq.com) as message engine. To install these tools, refer to the official documentation:
+
+ * [Neo4j install guide](http://docs.neo4j.org/chunked/stable/server-installation.html)
+ * [RabbitMQ install guide](http://www.rabbitmq.com/admin-guide.html)
+
+Neo4j and RabbitMQ configuration parameters must be set at the end of `$OMERO_HOME/etc/omero.properties` (these values will be retrieved when installing the OMERO.biobank API):
+
+    ...
+    omero.biobank.graph.engine=neo4j
+    omero.biobank.graph.uri=${NEO4J_SERVER_URI}
+    omero.biobank.graph.user=${NEO4J_USER} #optional
+    omero.biobank.graph.password=${NEO4J_PASSWORD} #optional
+    omero.biobank.messages_queue.enabled=True
+    omero.biobank.messages_queue.host=${RABBITMQ_SERVER_HOST}
+    omero.biobank.messages_queue.port=${RABBITMQ_SERVER_PORT} #optional
+    omero.biobank.messages_queue.queue=${RABBITMQ_QUEUE_NAME}
+    omero.biobank.messages_queue.user=${RABBITMQ_USER} #optional
+    omero.biobank.messages_queue.password=${RABBITMQ_PASSWORD}  #optional
+
+**NOTE 1**: all variables listed as optional must be set only if you change the default Neo4j/RabbitMQ configuration.
+
+**NOTE 2**: to set the above parameters when the server is already installed, use the `omero config` command (see below)
+
+If you don't want to enable Neo4j and RabbitMQ (e.g., on a test server), append the following settings to `${OMERO_HOME}/etc/omero.properties`:
+
+    ...
+    omero.biobank.graph.engine=pygraph
+    omero.biobank.messages_queue.enabled=False
+
+## How to build the server and the DB schema
+
+Build the server:
+
+    ${OMERO_HOME}/build.py
+
+Build the DB schema from hibernate classes:
+
+    ${OMERO_HOME}/build.py build-schema -Domero.db.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+Generate the SQL code to initialize the DB:
+
+    ${OMERO_HOME}/dist/bin/omero db script
+
+The above command will prompt for the omero DB version and patch (press enter to use the suggested default values) and the root password.
+
+Deploy the SQL file to the PostgreSQL server:
+
+    psql -h ${POSTGRESQL_HOST} -U ${DB_USER} ${DB_NAME} < ${OMERO_SQL_FILE}
+
+configure the data directory
+
+    ${OMERO_HOME}/dist/bin/omero config set omero.data.dir ${OMERO_DATA_DIR}
+
+Start the server:
+
+    ${OMERO_HOME}/dist/bin/omero admin start
