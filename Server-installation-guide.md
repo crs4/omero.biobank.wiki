@@ -60,7 +60,7 @@ Edit the `${OMERO_HOME}/etc/omero.properties` file:
 
 You can set the OMERO data directory in `${OMERO_HOME}/etc/omero.properties`, **but this works only as a reminder**. We will soon show how to configure it through the admin shell.
 
-h3. Increasing the amount of memory allocated to the Blitz process
+### Increasing the amount of memory allocated to the Blitz process
 
 In order to handle large datasets, you may need to increase the memory assigned to the Blitz process. Open `${OMERO_HOME}/etc/grid/templates.xml` with a text editor, look for the `<server-template id="BlitzTemplate">` tag and edit the following lines:
 
