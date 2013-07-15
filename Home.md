@@ -4,4 +4,4 @@ Please check
 
 [Installing OMERO server](wiki/Server-installation-guide)
 
-[Installing OMERO.biobank](wiki/API-installation-guide)
+[Installing OMERO.biobank](wiki/OMERO.biobank-installation-guide)
