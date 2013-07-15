@@ -7,7 +7,7 @@
  * [PyTables](https://pypi.python.org/pypi/tables) to enable [OMERO.tables](http://www.openmicroscopy.org/site/support/omero4/developers/Tables.html)
 
 
-## Get the source code
+## Getting the source code
 
     git clone --recursive git://github.com/openmicroscopy/openmicroscopy.git
 
@@ -127,7 +127,7 @@ If you don't want to enable Neo4j and RabbitMQ (e.g., on a test server), append 
     omero.biobank.messages_queue.enabled=False
 
 
-## Build the server and the DB schema
+## Building the server and the DB schema
 
 Build the server:
 
@@ -152,13 +152,13 @@ configure the data directory
     ${OMERO_HOME}/dist/bin/omero config set omero.data.dir ${OMERO_DATA_DIR}
 
 
-## Start the server
+## Starting the server
 
 Start the OMERO server with the following command:
 
     ${OMERO_HOME}/dist/bin/omero admin start
 
-### Start the graph manager
+### Starting the graph manager
 
 If you enabled Neo4j, you will also have to start the graph manager, a daemon that updates the Neo4j database according to the RabbitMQ queue status:
 
