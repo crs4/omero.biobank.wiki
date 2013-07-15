@@ -1,10 +1,8 @@
-# OMERO.biobank installation guide
-
 ## Software dependencies
 
 ### Common dependencies
 
-* OMERO Python libraries (with compiled custom models). Check out the Server installation guide for a complete walkthrough on how to build OMERO server with custom models. After installation, add the Python libraries  to your PYTHONPATH:
+* OMERO Python libraries (with compiled custom models). Check out the OMERO server installation guide for a complete walkthrough on how to build OMERO server with custom models. After installation, add the Python libraries  to your PYTHONPATH:
 <pre>
 export PYTHONPATH="${OMERO_HOME}/dist/lib/python:${PYTHONPATH}"
 </pre>
@@ -13,7 +11,7 @@ export PYTHONPATH="${OMERO_HOME}/dist/lib/python:${PYTHONPATH}"
 * [biodoop-core](https://github.com/crs4/biodoop-core)
 * [Numpy](http://www.numpy.org)
 
-### With Neo4j and RabbitMQ ENABLED
+### With Neo4j and RabbitMQ enabled
  
  * [pika](http://pika.readthedocs.org) 0.9.12
 <pre>
@@ -30,7 +28,7 @@ pip install bulbs
 pip install voluptuous
 </pre>
 
-### With Neo4j and RabbitMQ DISABLED
+### With Neo4j and RabbitMQ disabled
 
  * [pygraph](https://code.google.com/p/python-graph) >= 1.8.0
 <pre>
@@ -52,6 +50,7 @@ where:
 * the `--python` flag sets the `${BIOBANK_REPO}/bl/vl/kb/config.py` as output for the script: in this way, Neo4j and RabbitMQ config values will be installed while installing the libraries.
 
 If you want to interact with more than one OMERO server, use `--profile` instead of `--python`: the script will produce an `${OMERO_HOST}.profile` file that can be sourced to load config values as environment variables.
+
 
 ## Installation
 
