@@ -5,9 +5,10 @@
 
  * [Oracle JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) >= 1.5
  * [Ice](http://www.zeroc.com/) 3.3 or 3.4 (version 3.4 is highly recommended)
-  * make sure to install both Java and Python libraries when installing Ice
+  * make sure you install both Java and Python libraries when installing Ice
  * [Numpy](http://www.numpy.org)
  * [PyTables](https://pypi.python.org/pypi/tables) to enable [OMERO.tables](http://www.openmicroscopy.org/site/support/omero4/developers/Tables.html)
+
 
 ## Get the source code
 
@@ -18,7 +19,7 @@ switch to the master branch:
     cd ${OMERO_HOME}
     git checkout -b master origin/master
 
-The master branch will usually correspond to the latest stable OMERO release. If you need a specific release you can switch to it by using the following command:
+The master branch will usually correspond to the latest stable OMERO release. If you need a specific release, you can switch to it by using the following command:
 
     git reset --hard ${VERSION}
 
@@ -26,9 +27,10 @@ To check all available versions:
 
     git tag -l
 
-Finally, you have to update the submodules
+Finally, update the submodules:
 
     git submodule update
+
 
 ## Setting up the database
 
@@ -94,11 +96,11 @@ In `${OMERO_HOME}/etc/grid/templates.xml`:
       ...
     </properties>
 
-### GraphDB and Message engines
+### Graph DB and Message engines
 
-OMERO.biobank can use a GraphDB to take advantage of a more reliable and faster lookup engine for the retrieval of the "chain of custody" of the various objects stored in the system. The libraries also need a message engine to synchronize data between the OMERO database and the GraphDB.
+OMERO.biobank can use a graph DB to take advantage of a more reliable and faster lookup engine for the retrieval of the "chain of custody" of the various objects stored in the system. The libraries also need a message engine to synchronize data between the OMERO database and the graph DB.
 
-We use [Neo4j](http://www.neo4j.org) as GraphDB and [RabbitMQ](http://www.rabbitmq.com) as message engine. To install these tools, refer to the official documentation:
+We use [Neo4j](http://www.neo4j.org) as graph DB and [RabbitMQ](http://www.rabbitmq.com) as message engine. To install these tools, refer to the official documentation:
 
  * [Neo4j install guide](http://docs.neo4j.org/chunked/stable/server-installation.html)
  * [RabbitMQ install guide](http://www.rabbitmq.com/admin-guide.html)
@@ -126,6 +128,7 @@ If you don't want to enable Neo4j and RabbitMQ (e.g., on a test server), append 
     ...
     omero.biobank.graph.engine=pygraph
     omero.biobank.messages_queue.enabled=False
+
 
 ## Build the server and the DB schema
 
@@ -158,7 +161,10 @@ Start the OMERO server with the following command:
 
     ${OMERO_HOME}/dist/bin/omero admin start
 
-### Start the graph updater daemon
+### Start the graph manager
 
-If you enabled Graph DB usage, you will also have to start the daemon that will listen to RabbitMQ and update the Neo4j database.
-The daemon can be started using the `./daemons/graph_manager.py` script, **NOTE WELL** that to run the daemon you'll need to install the OMERO.biobank API.
+If you enabled Neo4j, you will also have to start the graph manager, a daemon that updates the Neo4j database according to the RabbitMQ queue status:
+
+    ${BIOBANK_HOME}/daemons/graph_manager.py
+
+**NOTE:** to run the daemon, you have to install OMERO.biobank first.
