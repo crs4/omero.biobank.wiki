@@ -62,7 +62,7 @@ You can set the OMERO data directory in `${OMERO_HOME}/etc/omero.properties`, **
 ### Adding the biobank TAG to OMERO version
 
 In order to add a version check when connecting to OMERO using the OMERO.biobank API, a TAG related to OMERO custom model must be added to the **omero.version** property.
-In order to apply the patch, run the **./utils/patch_ome_config**
+In order to apply the patch, run the `./utils/patch_ome_config`
 
     ./utils/patch_ome_config --ome-home ${OMERO_HOME}
 
