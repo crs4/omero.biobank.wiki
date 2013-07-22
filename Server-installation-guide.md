@@ -59,6 +59,15 @@ Edit the `${OMERO_HOME}/etc/omero.properties` file:
 
 You can set the OMERO data directory in `${OMERO_HOME}/etc/omero.properties`, **but this works only as a reminder**. We will soon show how to configure it through the admin shell.
 
+### Adding the biobank TAG to OMERO version
+
+In order to add a version check when connecting to OMERO using the OMERO.biobank API, a TAG related to OMERO custom model must be added to the **omero.version** property.
+In order to apply the patch, run the **./utils/patch_ome_config**
+
+    ./utils/patch_ome_config --ome-home ${OMERO_HOME}
+
+**NOTE WELL:** you have to install the OMERO.biobank API in order to run the script
+
 ### Increasing the amount of memory allocated to the Blitz process
 
 In order to handle large datasets, you may need to increase the memory assigned to the Blitz process. Open `${OMERO_HOME}/etc/grid/templates.xml` with a text editor, look for the `<server-template id="BlitzTemplate">` tag and edit the following lines:
