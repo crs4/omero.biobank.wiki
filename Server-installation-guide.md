@@ -141,18 +141,18 @@ Build the server:
 
     ${OMERO_HOME}/build.py
 
-If the build process fails with the error
+The build process may fail with the following error:
 
     The system is out of resources.
     Consult the following stack trace for details.
     java.lang.OutOfMemoryError: GC overhead limit exceeded
     [...]
 
-update the `${OME_HOME}/build.py` file and increase the the value for the `-Djavac.maxmem` in the `calcualte_memory_args` function
+In this case, open `${OME_HOME}/build.py` with a text editor and increase the the value for `-Djavac.maxmem` in `calculate_memory_args`. For instance:
 
 ```python
 def calculate_memory_args():
-    return "-Xmx600M -Djavac.maxmem=1024M -Djavadoc.maxmem=750M -XX:MaxPermSize=256m".split(" ")
+    return "-Xmx600M -Djavac.maxmem.default=1024M -Djavadoc.maxmem.default=750M -XX:MaxPermSize=256m".split(" ")
 ```
 
 Build the DB schema from hibernate classes:
