@@ -2,6 +2,7 @@
 
 ### Common dependencies
 
+* Python 2.7
 * OMERO Python libraries (with compiled custom models). Check out the OMERO server installation guide for a complete walkthrough on how to build OMERO server with custom models. After installation, add the Python libraries  to your PYTHONPATH:
 <pre>
 export PYTHONPATH="${OMERO_HOME}/dist/lib/python:${PYTHONPATH}"
