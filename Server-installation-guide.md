@@ -59,14 +59,13 @@ Edit the `${OMERO_HOME}/etc/omero.properties` file:
 
 You can set the OMERO data directory in `${OMERO_HOME}/etc/omero.properties`, **but this works only as a reminder**. We will soon show how to configure it through the admin shell.
 
-### Adding the biobank TAG to OMERO version
+### Patching the OMERO version
 
-In order to add a version check when connecting to OMERO using the OMERO.biobank API, a TAG related to OMERO custom model must be added to the **omero.version** property.
-In order to apply the patch, run the `./utils/patch_ome_config`
+Since OMERO.biobank runs on a modified version of OMERO that uses custom models, a specific tag must be added to the `omero.version` property. This allows to perform a version check to ensure that the OMERO server supports the specific set of models used by the client. To apply the patch, run:
 
     ./utils/patch_ome_config --ome-home ${OMERO_HOME}
 
-**NOTE WELL:** you have to install the OMERO.biobank API in order to run the script
+**NOTE:** to run the script, you have to install OMERO.biobank first.
 
 ### Increasing the amount of memory allocated to the Blitz process
 
