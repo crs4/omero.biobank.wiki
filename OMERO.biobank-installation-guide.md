@@ -8,9 +8,13 @@
 export PYTHONPATH="${OMERO_HOME}/dist/lib/python:${PYTHONPATH}"
 </pre>
 * [Ice](http://www.zeroc.com) 3.3 or 3.4 Python libraries. 
- **NOTE: all clients must use the same Ice version as the server**
+ * **NOTE:** all clients must use the same Ice version as the server
+* [NumPy](http://www.numpy.org)
 * [biodoop-core](https://github.com/crs4/biodoop-core)
-* [Numpy](http://www.numpy.org)
+ * **NOTE:** although [Pydoop](http://pydoop.sourceforge.net) is
+   listed as one of Biodoop Core's prerequisites, it's only a run-time
+   dependency for MapReduce applications. Thus, Pydoop is currently
+   **NOT** a requirement for OMERO.biobank.
 
 ### With Neo4j and RabbitMQ enabled
  
