@@ -63,7 +63,9 @@ You can set the OMERO data directory in `${OMERO_HOME}/etc/omero.properties`, **
 
 Since OMERO.biobank runs on a modified version of OMERO that uses custom models, a specific tag must be added to the `omero.version` property. This allows to perform a version check to ensure that the OMERO server supports the specific set of models used by the client. To apply the patch, run:
 
-    ./utils/patch_ome_config --ome-home ${OMERO_HOME}
+    ./utils/patch_ome_config --ome-home ${OMERO_HOME} --models-repository ${MODELS_REPOSITORY}
+
+where `${MODELS_REPOSITORY}` can be the `models` directory of the repository.
 
 **NOTE:** to run the script, you have to install OMERO.biobank first.
 
