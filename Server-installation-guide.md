@@ -150,7 +150,7 @@ The build process may fail with the following error:
     java.lang.OutOfMemoryError: GC overhead limit exceeded
     [...]
 
-In this case, open `${OME_HOME}/build.py` with a text editor and increase the the value for `-Djavac.maxmem` in `calculate_memory_args`. For instance:
+In this case, open `${OME_HOME}/build.py` with a text editor and increase the the value for `-Djavac.maxmem.default` in `calculate_memory_args`. For instance:
 
 ```python
 def calculate_memory_args():
