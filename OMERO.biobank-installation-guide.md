@@ -46,7 +46,7 @@ easy_install python-graph-core
 Configuration parameters related to Neo4j and RabbitMQ must be retrieved from the OMERO server:
 
 <pre>
-${BIOBANK_REPO}/utils/build_configuration -H ${OMERO_HOST} -U ${OMERO_USER} -P ${OMERO_PASSWD} --python
+$python {BIOBANK_REPO}/build_configuration.py -H ${OMERO_HOST} -U ${OMERO_USER} -P ${OMERO_PASSWD} --python
 </pre>
 
 where:
