@@ -67,8 +67,6 @@ Since OMERO.biobank runs on a modified version of OMERO that uses custom models,
 
 where `${MODELS_REPOSITORY}` can be the `models` directory of the repository.
 
-**NOTE:** to run the script, you have to install OMERO.biobank first.
-
 ### Increasing the amount of memory allocated to the Blitz process
 
 In order to handle large datasets, you may need to increase the memory assigned to the Blitz process. Open `${OMERO_HOME}/etc/grid/templates.xml` with a text editor, look for the `<server-template id="BlitzTemplate">` tag and edit the following lines:
