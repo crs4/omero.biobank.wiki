@@ -108,7 +108,7 @@ OMERO.biobank can use a graph DB to take advantage of a more reliable and faster
 We use [Neo4j](http://www.neo4j.org) as graph DB and [RabbitMQ](http://www.rabbitmq.com) as message engine. To install these tools, refer to the official documentation:
 
  * [Neo4j install guide](http://docs.neo4j.org/chunked/stable/server-installation.html)
- * [RabbitMQ install guide](http://www.rabbitmq.com/admin-guide.html)
+ * [RabbitMQ install guide](http://www.rabbitmq.com/download.html)
 
 Neo4j and RabbitMQ configuration parameters must be set at the end of `$OMERO_HOME/etc/omero.properties` (these values will be retrieved when installing the OMERO.biobank API):
 
