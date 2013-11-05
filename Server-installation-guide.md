@@ -37,7 +37,7 @@ Refer to the [official documentation](http://www.openmicroscopy.org/site/support
 
 Check out the OMERO.biobank source code:
 
-    git clone https://version.crs4.it/git/biobank
+    git clone https://github.com/crs4/omero.biobank.git
 
 and copy the custom model files to OMERO's model repository
 
