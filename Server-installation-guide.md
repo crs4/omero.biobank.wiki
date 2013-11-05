@@ -14,7 +14,7 @@
 switch to the master branch:
 
     cd ${OMERO_HOME}
-    git checkout -b master origin/master
+    git checkout master
 
 The master branch will usually correspond to the latest stable OMERO release. If you need a specific release, you can switch to it by using the following command:
 
