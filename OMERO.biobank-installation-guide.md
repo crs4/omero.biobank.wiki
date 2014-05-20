@@ -18,9 +18,9 @@ export PYTHONPATH="${OMERO_HOME}/dist/lib/python:${PYTHONPATH}"
 
 ### With Neo4j and RabbitMQ enabled
  
- * [pika](http://pika.readthedocs.org) 0.9.12
+ * [pika](http://pika.readthedocs.org) 0.9.13
 <pre>
-pip install pika==0.9.12
+pip install pika==0.9.13
 </pre>
 
  * [bulbs](http://bulbflow.com) >= 0.3
