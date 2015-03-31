@@ -31,7 +31,7 @@ Finally, update the submodules:
 
 ## Setting up the database
 
-Refer to the [official documentation](http://www.openmicroscopy.org/site/support/omero4/sysadmins/unix/server-installation.html#creating-a-database-as-root)
+Refer to the [official documentation](http://www.openmicroscopy.org/site/support/omero5.0/sysadmins/unix/server-installation.html#creating-a-database)
 
 ## Deploying the custom Biobank models
 
